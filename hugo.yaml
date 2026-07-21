@@ -4,7 +4,7 @@
 baseURL: "https://Milesnee.github.io/"
 languageCode: "zh-CN"
 title: "老麦茶馆"
-copyright: "© 老麦 · 数据产品 × AI出海 × GEO"
+copyright: ""
 
 # Theme
 theme: "PaperMod"
@@ -57,6 +57,8 @@ languages:
     languageCode: "zh-CN"
     contentDir: content/zh
     params:
+      author: "老麦"
+      copyright: "© 老麦 · 数据产品 × AI出海 × GEO"
       description: "老麦茶馆 — 数据产品 · AI出海 · GEO · 量化交易。独立开发者 & 创业者的实践笔记。"
       homeInfoParams:
         Title: "嗨，我是老麦 👋"
@@ -91,6 +93,8 @@ languages:
     languageCode: "en-US"
     contentDir: content/en
     params:
+      author: "Lao Mai"
+      copyright: "© Lao Mai · Data Products × AI Go-Global × GEO"
       description: "Lao Mai's Teahouse — Data Products · AI Go-Global · GEO · Quant Trading. Notes from an indie developer & entrepreneur."
       homeInfoParams:
         Title: "Hi, I'm Lao Mai 👋"
@@ -122,7 +126,7 @@ languages:
 # Params — PaperMod specific (shared across languages)
 params:
   env: production
-  author: "老麦"
+  author: ""
 
   # Profile
   profileMode:
