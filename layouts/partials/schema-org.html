@@ -1,0 +1,70 @@
+{{/* schema-org.html — GEO核心：全局Schema.org JSON-LD */}}
+{{/* 注入时机: <head> via extend_head.html */}}
+{{/* 参考: https://schema.org */}}
+
+{{/* ===== Organization Schema ===== */}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "老麦茶馆",
+  "url": {{ .Site.BaseURL | jsonify }},
+  "logo": {{ (print .Site.BaseURL "images/logo.png") | jsonify }},
+  "description": {{ .Site.Params.description | jsonify }},
+  "sameAs": [
+    {{ if .Site.Params.sameAs }}
+    {{ range $i, $url := .Site.Params.sameAs }}
+    {{ $url | jsonify }}{{ if ne (add $i 1) (len $.Site.Params.sameAs) }},{{ end }}
+    {{ end }}
+    {{ end }}
+  ],
+  "founder": {
+    "@type": "Person",
+    "name": "老麦",
+    "jobTitle": "独立开发者 & 创业者",
+    "description": "数据全栈背景，专注于数据产品架构、AI出海、GEO（生成引擎优化）和量化交易"
+  }
+}
+</script>
+
+{{/* ===== WebSite Schema (with SearchAction) ===== */}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "老麦茶馆",
+  "url": {{ .Site.BaseURL | jsonify }},
+  "description": {{ .Site.Params.description | jsonify }},
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": {{ (print .Site.BaseURL "search/?q={search_term_string}") | jsonify }}
+    },
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+{{/* ===== Person Schema (Author) ===== */}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "老麦",
+  "url": {{ .Site.BaseURL | jsonify }},
+  "jobTitle": "独立开发者 & 创业者",
+  "description": "数据全栈背景（数据产品 / 数据分析 / AI落地）。公众号「老麦茶馆」作者。专注AI出海、GEO、数据产品架构、量化交易。",
+  "sameAs": [
+    "https://github.com/laomai"
+  ],
+  "knowsAbout": [
+    "数据产品架构",
+    "AI出海",
+    "生成引擎优化 (GEO)",
+    "量化交易",
+    "企业AI智能体"
+  ]
+}
+</script>

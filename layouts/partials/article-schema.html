@@ -1,0 +1,98 @@
+{{/* article-schema.html — 单篇文章的Article + FAQ Schema */}}
+{{/* 注入时机: <head> via extend_head.html, 仅在 single page */}}
+
+{{ if and (eq .Kind "page") (ne .Section "") }}
+{{/* ===== Article Schema ===== */}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ .Title | jsonify }},
+  "description": {{ .Description | default .Summary | plainify | jsonify }},
+  "datePublished": {{ .Date.Format "2006-01-02T15:04:05-07:00" | jsonify }},
+  "dateModified": {{ .Lastmod.Format "2006-01-02T15:04:05-07:00" | jsonify }},
+  "author": {
+    "@type": "Person",
+    "name": "老麦",
+    "url": {{ .Site.BaseURL | jsonify }}
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "老麦茶馆",
+    "url": {{ .Site.BaseURL | jsonify }}
+  },
+  "url": {{ .Permalink | jsonify }},
+  "wordCount": {{ .WordCount | jsonify }},
+  "inLanguage": "zh-CN",
+  {{ if .Params.tags }}
+  "keywords": {{ delimit .Params.tags ", " | jsonify }},
+  {{ end }}
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": {{ .Permalink | jsonify }}
+  },
+  {{ if .Params.image }}
+  "image": {{ .Params.image | absURL | jsonify }},
+  {{ end }}
+  "isAccessibleForFree": true
+}
+</script>
+
+{{/* ===== BreadcrumbList Schema ===== */}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": {{ .Site.BaseURL | jsonify }}
+    },
+    {{ if .Section }}
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": {{ .Section | humanize | jsonify }},
+      "item": {{ (print .Site.BaseURL .Section "/") | jsonify }}
+    },
+    {{ end }}
+    {
+      "@type": "ListItem",
+      "position": {{ if .Section }}3{{ else }}2{{ end }},
+      "name": {{ .Title | jsonify }},
+      "item": {{ .Permalink | jsonify }}
+    }
+  ]
+}
+</script>
+
+{{/* ===== FAQ Schema (auto-detected) ===== */}}
+{{ $faqPattern := findRE "(?i)<h[2-3][^>]*>.*?(?:常见问题|FAQ|问答|Q&A|Q[:：]).*?</h[2-3]>" .Content }}
+{{ if $faqPattern }}
+{{ $qaPairs := findRE "(?is)<h[2-3][^>]*>(?:Q|问)[:：]?(.+?)</h[2-3]>\\s*<p>(.+?)</p>" .Content }}
+{{ if gt (len $qaPairs) 0 }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {{ range $i, $pair := $qaPairs }}
+    {{ $q := index (findRE "(?:Q|问)[:：]?(.+)" (index $pair 1)) 0 | replaceRE "^(?:Q|问)[:：]?\\s*" "" }}
+    {{ $a := index (findRE "<p>(.+)</p>" (index $pair 2)) 0 | replaceRE "</?p>" "" }}
+    {
+      "@type": "Question",
+      "name": {{ $q | jsonify }},
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": {{ $a | jsonify }}
+      }
+    }{{ if ne (add $i 1) (len $qaPairs) }},{{ end }}
+    {{ end }}
+  ]
+}
+</script>
+{{ end }}
+{{ end }}
+{{ end }}
