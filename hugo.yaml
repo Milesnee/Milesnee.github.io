@@ -55,6 +55,7 @@ languages:
     weight: 1
     title: "老麦茶馆"
     languageCode: "zh-CN"
+    contentDir: content/zh
     params:
       description: "老麦茶馆 — 数据产品 · AI出海 · GEO · 量化交易。独立开发者 & 创业者的实践笔记。"
       homeInfoParams:
@@ -88,6 +89,7 @@ languages:
     weight: 2
     title: "Lao Mai's Teahouse"
     languageCode: "en-US"
+    contentDir: content/en
     params:
       description: "Lao Mai's Teahouse — Data Products · AI Go-Global · GEO · Quant Trading. Notes from an indie developer & entrepreneur."
       homeInfoParams:

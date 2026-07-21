@@ -1,19 +1,18 @@
 {{/* schema-org.html — GEO核心：全局Schema.org JSON-LD (多语言) */}}
 {{/* 注入时机: <head> via extend_head.html */}}
+{{/* 注意: 不用 jsonify 包裹标量——直接内联到 JSON 结构中 */}}
 {{ $currentLang := .Lang }}
 {{ $siteName := "老麦茶馆" }}
 {{ $siteDesc := "老麦茶馆 — 数据产品 · AI出海 · GEO · 量化交易。独立开发者 & 创业者的实践笔记。" }}
 {{ $authorName := "老麦" }}
 {{ $authorTitle := "独立开发者 & 创业者" }}
 {{ $authorDesc := "数据全栈背景，专注于数据产品架构、AI出海、GEO（生成引擎优化）和量化交易" }}
-{{ $knowsAbout := "数据产品架构" }}
 {{ $langCode := "zh-CN" }}
 {{ if eq $currentLang "en" }}
   {{ $siteName = "Lao Mai's Teahouse" }}
   {{ $siteDesc = "Lao Mai's Teahouse — Data Products · AI Go-Global · GEO · Quant Trading. Practice notes from an indie developer & entrepreneur." }}
   {{ $authorTitle = "Indie Developer & Entrepreneur" }}
   {{ $authorDesc = "Full-stack data background. Focused on AI go-global, GEO (Generative Engine Optimization), data product architecture, and quantitative trading." }}
-  {{ $knowsAbout = "Data Product Architecture" }}
   {{ $langCode = "en" }}
 {{ end }}
 {{ $baseURL := .Site.BaseURL | replaceRE "/$" "" }}
@@ -23,16 +22,16 @@
 {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "name": {{ $siteName | jsonify }},
-  "url": {{ $baseURL | jsonify }},
-  "logo": {{ (print $baseURL "/images/logo.png") | jsonify }},
-  "description": {{ $siteDesc | jsonify }},
+  "name": "{{ $siteName }}",
+  "url": "{{ $baseURL }}",
+  "logo": "{{ $baseURL }}/images/logo.png",
+  "description": "{{ $siteDesc }}",
   "sameAs": ["https://github.com/laomai"],
   "founder": {
     "@type": "Person",
-    "name": {{ $authorName | jsonify }},
-    "jobTitle": {{ $authorTitle | jsonify }},
-    "description": {{ $authorDesc | jsonify }}
+    "name": "{{ $authorName }}",
+    "jobTitle": "{{ $authorTitle }}",
+    "description": "{{ $authorDesc }}"
   }
 }
 </script>
@@ -42,15 +41,15 @@
 {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "name": {{ $siteName | jsonify }},
-  "url": {{ $baseURL | jsonify }},
-  "description": {{ $siteDesc | jsonify }},
-  "inLanguage": {{ $langCode | jsonify }},
+  "name": "{{ $siteName }}",
+  "url": "{{ $baseURL }}",
+  "description": "{{ $siteDesc }}",
+  "inLanguage": "{{ $langCode }}",
   "potentialAction": {
     "@type": "SearchAction",
     "target": {
       "@type": "EntryPoint",
-      "urlTemplate": {{ (print $baseURL "/search/?q={search_term_string}") | jsonify }}
+      "urlTemplate": "{{ $baseURL }}/search/?q={search_term_string}"
     },
     "query-input": "required name=search_term_string"
   }
@@ -62,11 +61,11 @@
 {
   "@context": "https://schema.org",
   "@type": "Person",
-  "name": {{ $authorName | jsonify }},
-  "url": {{ $baseURL | jsonify }},
-  "jobTitle": {{ $authorTitle | jsonify }},
-  "description": {{ $authorDesc | jsonify }},
+  "name": "{{ $authorName }}",
+  "url": "{{ $baseURL }}",
+  "jobTitle": "{{ $authorTitle }}",
+  "description": "{{ $authorDesc }}",
   "sameAs": ["https://github.com/laomai"],
-  "knowsAbout": {{ $knowsAbout | jsonify }}
+  "knowsAbout": "{{ $authorDesc }}"
 }
 </script>

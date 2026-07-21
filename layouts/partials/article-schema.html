@@ -5,9 +5,11 @@
 {{ $publisherName := "老麦茶馆" }}
 {{ $authorName := "老麦" }}
 {{ $homeLabel := "首页" }}
+{{ $langCode := "zh-CN" }}
 {{ if eq $currentLang "en" }}
   {{ $publisherName = "Lao Mai's Teahouse" }}
   {{ $homeLabel = "Home" }}
+  {{ $langCode = "en" }}
 {{ end }}
 {{ $baseURL := .Site.BaseURL | replaceRE "/$" "" }}
 
@@ -16,32 +18,32 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": {{ .Title | jsonify }},
-  "description": {{ .Description | default (.Summary | plainify) | jsonify }},
-  "datePublished": {{ .Date.Format "2006-01-02T15:04:05-07:00" | jsonify }},
-  "dateModified": {{ .Lastmod.Format "2006-01-02T15:04:05-07:00" | jsonify }},
+  "headline": "{{ .Title }}",
+  "description": "{{ .Description | default (.Summary | plainify) }}",
+  "datePublished": "{{ .Date.Format "2006-01-02T15:04:05-07:00" }}",
+  "dateModified": "{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" }}",
   "author": {
     "@type": "Person",
-    "name": {{ $authorName | jsonify }},
-    "url": {{ $baseURL | jsonify }}
+    "name": "{{ $authorName }}",
+    "url": "{{ $baseURL }}"
   },
   "publisher": {
     "@type": "Organization",
-    "name": {{ $publisherName | jsonify }},
-    "url": {{ $baseURL | jsonify }}
+    "name": "{{ $publisherName }}",
+    "url": "{{ $baseURL }}"
   },
-  "url": {{ .Permalink | jsonify }},
+  "url": "{{ .Permalink }}",
   "wordCount": {{ .WordCount }},
-  "inLanguage": {{ $currentLang | jsonify }},
+  "inLanguage": "{{ $langCode }}",
   {{ if .Params.tags }}
-  "keywords": {{ delimit .Params.tags ", " | jsonify }},
+  "keywords": [{{ range $i, $tag := .Params.tags }}"{{ $tag }}"{{ if ne (add $i 1) (len $.Params.tags) }}, {{ end }}{{ end }}],
   {{ end }}
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": {{ .Permalink | jsonify }}
+    "@id": "{{ .Permalink }}"
   },
   {{ if .Params.image }}
-  "image": {{ .Params.image | absURL | jsonify }},
+  "image": "{{ .Params.image | absURL }}",
   {{ end }}
   "isAccessibleForFree": true
 }
@@ -56,51 +58,46 @@
     {
       "@type": "ListItem",
       "position": 1,
-      "name": {{ $homeLabel | jsonify }},
-      "item": {{ $baseURL | jsonify }}
+      "name": "{{ $homeLabel }}",
+      "item": "{{ $baseURL }}"
     },
     {{ if .Section }}
     {
       "@type": "ListItem",
       "position": 2,
-      "name": {{ .Section | humanize | title | jsonify }},
-      "item": {{ (print $baseURL "/" .Section "/") | jsonify }}
+      "name": "{{ .Section | humanize | title }}",
+      "item": "{{ $baseURL }}/{{ .Section }}/"
     },
     {{ end }}
     {
       "@type": "ListItem",
       "position": {{ if .Section }}3{{ else }}2{{ end }},
-      "name": {{ .Title | jsonify }},
-      "item": {{ .Permalink | jsonify }}
+      "name": "{{ .Title }}",
+      "item": "{{ .Permalink }}"
     }
   ]
 }
 </script>
 
-{{/* ===== FAQ Schema (auto-detected from content) ===== */}}
+{{/* ===== FAQ Schema — 从文章中 Q: / 问: 格式自动提取 ===== */}}
 {{ $faqHeading := findRE "(?i)<h[2-3][^>]*>.*?(常见问题|FAQ|问答|Q&A).*</h[2-3]>" .Content }}
-{{ $qaPattern := "(?is)<p>\\s*Q[:：]\\s*(.+?)</p>\\s*<p>\\s*A[:：]?\\s*(.+?)</p>" }}
-{{ if and (gt (len $faqHeading) 0) }}
-
-{{/* Extract Q&A pairs from content */}}
-{{ $faqSection := findRE "(?is)(常见问题|FAQ|问答|Q&A).*?(</section>|</article>|<h[1-2])" .Content }}
-{{ $qaPairs := findRE $qaPattern .Content }}
-{{ if gt (len $qaPairs) 0 }}
+{{ if $faqHeading }}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    {{ $qaPairs := findRE "(?is)<p>\\s*(?:Q|问)[:：]\\s*(.+?)</p>\\s*<p>\\s*(?:A|答)[:：]?\\s*(.+?)</p>" .Content }}
     {{ range $i, $pair := $qaPairs }}
-    {{ $q := index (findRE "(?is)^Q[:：]\\s*(.+?)$" $pair) 0 }}
-    {{ $a := index (findRE "(?is)^A[:：]?\\s*(.+?)$" $pair) 0 }}
-    {{ if and $q $a }}
+    {{ $qMatch := findRE "(?is)(?:Q|问)[:：]\\s*(.+?)" $pair }}
+    {{ $aMatch := findRE "(?is)(?:A|答)[:：]?\\s*(.+?)" $pair }}
+    {{ if and (gt (len $qMatch) 0) (gt (len $aMatch) 0) }}
     {
       "@type": "Question",
-      "name": {{ $q | jsonify }},
+      "name": "{{ index $qMatch 0 | plainify }}",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": {{ $a | jsonify }}
+        "text": "{{ index $aMatch 0 | plainify }}"
       }
     }{{ if ne (add $i 1) (len $qaPairs) }},{{ end }}
     {{ end }}
@@ -109,5 +106,5 @@
 }
 </script>
 {{ end }}
-{{ end }}
+
 {{ end }}
