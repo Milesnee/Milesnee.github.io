@@ -1,6 +1,14 @@
 {{/* extend_head.html — GEO: 将Schema注入所有页面<head> */}}
 {{/* PaperMod hook: 凡在此文件中的内容都会追加到<head>末尾 */}}
 
+{{/* hreflang 标签 — Hugo 原生多语言关联，正确生成翻译页面的 alternate links */}}
+{{ if gt (len .AllTranslations) 1 }}
+  {{ range .AllTranslations }}
+  <link rel="alternate" hreflang="{{ .Lang }}" href="{{ .Permalink }}">
+  {{ end }}
+  <link rel="alternate" hreflang="x-default" href="{{ .Site.BaseURL }}">
+{{ end }}
+
 {{/* 全局Schema (Organization + WebSite + Person) — 所有页面 */}}
 {{ partial "schema-org.html" . }}
 

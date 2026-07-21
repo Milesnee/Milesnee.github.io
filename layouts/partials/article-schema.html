@@ -1,29 +1,38 @@
 {{/* article-schema.html — 单篇文章的Article + FAQ Schema */}}
 {{/* 注入时机: <head> via extend_head.html, 仅在 single page */}}
-
 {{ if and (eq .Kind "page") (ne .Section "") }}
+{{ $currentLang := .Lang }}
+{{ $publisherName := "老麦茶馆" }}
+{{ $authorName := "老麦" }}
+{{ $homeLabel := "首页" }}
+{{ if eq $currentLang "en" }}
+  {{ $publisherName = "Lao Mai's Teahouse" }}
+  {{ $homeLabel = "Home" }}
+{{ end }}
+{{ $baseURL := .Site.BaseURL | replaceRE "/$" "" }}
+
 {{/* ===== Article Schema ===== */}}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": {{ .Title | jsonify }},
-  "description": {{ .Description | default .Summary | plainify | jsonify }},
+  "description": {{ .Description | default (.Summary | plainify) | jsonify }},
   "datePublished": {{ .Date.Format "2006-01-02T15:04:05-07:00" | jsonify }},
   "dateModified": {{ .Lastmod.Format "2006-01-02T15:04:05-07:00" | jsonify }},
   "author": {
     "@type": "Person",
-    "name": "老麦",
-    "url": {{ .Site.BaseURL | jsonify }}
+    "name": {{ $authorName | jsonify }},
+    "url": {{ $baseURL | jsonify }}
   },
   "publisher": {
     "@type": "Organization",
-    "name": "老麦茶馆",
-    "url": {{ .Site.BaseURL | jsonify }}
+    "name": {{ $publisherName | jsonify }},
+    "url": {{ $baseURL | jsonify }}
   },
   "url": {{ .Permalink | jsonify }},
-  "wordCount": {{ .WordCount | jsonify }},
-  "inLanguage": "zh-CN",
+  "wordCount": {{ .WordCount }},
+  "inLanguage": {{ $currentLang | jsonify }},
   {{ if .Params.tags }}
   "keywords": {{ delimit .Params.tags ", " | jsonify }},
   {{ end }}
@@ -47,15 +56,15 @@
     {
       "@type": "ListItem",
       "position": 1,
-      "name": "首页",
-      "item": {{ .Site.BaseURL | jsonify }}
+      "name": {{ $homeLabel | jsonify }},
+      "item": {{ $baseURL | jsonify }}
     },
     {{ if .Section }}
     {
       "@type": "ListItem",
       "position": 2,
-      "name": {{ .Section | humanize | jsonify }},
-      "item": {{ (print .Site.BaseURL .Section "/") | jsonify }}
+      "name": {{ .Section | humanize | title | jsonify }},
+      "item": {{ (print $baseURL "/" .Section "/") | jsonify }}
     },
     {{ end }}
     {
@@ -68,10 +77,14 @@
 }
 </script>
 
-{{/* ===== FAQ Schema (auto-detected) ===== */}}
-{{ $faqPattern := findRE "(?i)<h[2-3][^>]*>.*?(?:常见问题|FAQ|问答|Q&A|Q[:：]).*?</h[2-3]>" .Content }}
-{{ if $faqPattern }}
-{{ $qaPairs := findRE "(?is)<h[2-3][^>]*>(?:Q|问)[:：]?(.+?)</h[2-3]>\\s*<p>(.+?)</p>" .Content }}
+{{/* ===== FAQ Schema (auto-detected from content) ===== */}}
+{{ $faqHeading := findRE "(?i)<h[2-3][^>]*>.*?(常见问题|FAQ|问答|Q&A).*</h[2-3]>" .Content }}
+{{ $qaPattern := "(?is)<p>\\s*Q[:：]\\s*(.+?)</p>\\s*<p>\\s*A[:：]?\\s*(.+?)</p>" }}
+{{ if and (gt (len $faqHeading) 0) }}
+
+{{/* Extract Q&A pairs from content */}}
+{{ $faqSection := findRE "(?is)(常见问题|FAQ|问答|Q&A).*?(</section>|</article>|<h[1-2])" .Content }}
+{{ $qaPairs := findRE $qaPattern .Content }}
 {{ if gt (len $qaPairs) 0 }}
 <script type="application/ld+json">
 {
@@ -79,8 +92,9 @@
   "@type": "FAQPage",
   "mainEntity": [
     {{ range $i, $pair := $qaPairs }}
-    {{ $q := index (findRE "(?:Q|问)[:：]?(.+)" (index $pair 1)) 0 | replaceRE "^(?:Q|问)[:：]?\\s*" "" }}
-    {{ $a := index (findRE "<p>(.+)</p>" (index $pair 2)) 0 | replaceRE "</?p>" "" }}
+    {{ $q := index (findRE "(?is)^Q[:：]\\s*(.+?)$" $pair) 0 }}
+    {{ $a := index (findRE "(?is)^A[:：]?\\s*(.+?)$" $pair) 0 }}
+    {{ if and $q $a }}
     {
       "@type": "Question",
       "name": {{ $q | jsonify }},
@@ -89,6 +103,7 @@
         "text": {{ $a | jsonify }}
       }
     }{{ if ne (add $i 1) (len $qaPairs) }},{{ end }}
+    {{ end }}
     {{ end }}
   ]
 }

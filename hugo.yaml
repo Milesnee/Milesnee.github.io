@@ -1,4 +1,4 @@
-# Hugo Configuration — 老麦茶馆 GEO 站点
+# Hugo Configuration — 老麦茶馆 GEO 站点 (中英双语)
 # 2026-07-21 · GitHub Pages 部署
 
 baseURL: "https://Milesnee.github.io/"
@@ -45,42 +45,86 @@ outputs:
   page:
     - HTML
 
-# Menu — minimal, clean
-menu:
-  main:
-    - identifier: about
-      name: "关于"
-      url: /about/
-      weight: 10
-    - identifier: archives
-      name: "归档"
-      url: /archives/
-      weight: 20
-    - identifier: tags
-      name: "标签"
-      url: /tags/
-      weight: 30
-    - identifier: search
-      name: "搜索"
-      url: /search/
-      weight: 40
+# ===== Multilingual =====
+defaultContentLanguage: zh
+defaultContentLanguageInSubdir: false
 
-# Params — PaperMod specific
+languages:
+  zh:
+    languageName: "中文"
+    weight: 1
+    title: "老麦茶馆"
+    languageCode: "zh-CN"
+    params:
+      description: "老麦茶馆 — 数据产品 · AI出海 · GEO · 量化交易。独立开发者 & 创业者的实践笔记。"
+      homeInfoParams:
+        Title: "嗨，我是老麦 👋"
+        Content: >
+          独立开发者 & 创业者。数据全栈背景（数据产品 / 数据分析 / AI落地）。
+          这里记录我对 AI出海、GEO（生成引擎优化）、数据产品架构、量化交易的实践与思考。
+
+          **三条主线**：数据产品四层架构 · AI搜索时代的流量资产 · 量化策略实盘。
+    menu:
+      main:
+        - identifier: about
+          name: "关于"
+          url: /about/
+          weight: 10
+        - identifier: archives
+          name: "归档"
+          url: /archives/
+          weight: 20
+        - identifier: tags
+          name: "标签"
+          url: /tags/
+          weight: 30
+        - identifier: search
+          name: "搜索"
+          url: /search/
+          weight: 40
+
+  en:
+    languageName: "English"
+    weight: 2
+    title: "Lao Mai's Teahouse"
+    languageCode: "en-US"
+    params:
+      description: "Lao Mai's Teahouse — Data Products · AI Go-Global · GEO · Quant Trading. Notes from an indie developer & entrepreneur."
+      homeInfoParams:
+        Title: "Hi, I'm Lao Mai 👋"
+        Content: >
+          Indie developer & entrepreneur. Full-stack data background (data products / data analytics / AI deployment).
+          Here I document my practice and thinking on AI go-global, GEO (Generative Engine Optimization),
+          data product architecture, and quantitative trading.
+
+          **Three main threads**: Data product 4-layer architecture · Traffic assets in the AI search era · Live quant strategies.
+    menu:
+      main:
+        - identifier: about
+          name: "About"
+          url: /about/
+          weight: 10
+        - identifier: archives
+          name: "Archives"
+          url: /archives/
+          weight: 20
+        - identifier: tags
+          name: "Tags"
+          url: /tags/
+          weight: 30
+        - identifier: search
+          name: "Search"
+          url: /search/
+          weight: 40
+
+# Params — PaperMod specific (shared across languages)
 params:
   env: production
-  description: "老麦茶馆 — 数据产品 · AI出海 · GEO · 量化交易。独立开发者 & 创业者的实践笔记。"
   author: "老麦"
-  
+
   # Profile
   profileMode:
     enabled: false
-  homeInfoParams:
-    Title: "嗨，我是老麦 👋"
-    Content: >
-      独立开发者 & 创业者。数据全栈背景（数据产品 / 数据分析 / AI落地）。
-      这里记录我对 AI出海、GEO（生成引擎优化）、数据产品架构、量化交易的实践与思考。
-      
-      **三条主线**：数据产品四层架构 · AI搜索时代的流量资产 · 量化策略实盘。
 
   # Social — GEO需要sameAs信号
   socialIcons:
@@ -102,7 +146,7 @@ params:
   ShowToc: true
   TocOpen: false
 
-  # Comments — none for now (keep it clean for AI indexing)
+  # Comments
   comments: false
 
   # Assets
@@ -137,7 +181,7 @@ params:
 markup:
   goldmark:
     renderer:
-      unsafe: true  # Allow raw HTML in markdown (needed for embedded Schema)
+      unsafe: true
   highlight:
     noClasses: false
     style: monokai

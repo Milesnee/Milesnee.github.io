@@ -7,6 +7,7 @@ tags: ["GEO", "AI搜索", "流量", "出海", "数字资产"]
 categories: ["GEO"]
 series: ["GEO实操手记"]
 showToc: true
+translationKey: "seo-to-geo-intro"
 ---
 
 ## 传统SEO正在被AI搜索杀死

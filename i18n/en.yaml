@@ -1,0 +1,21 @@
+# English UI translations — PaperMod
+- id: prev_page
+  translation: "Previous"
+- id: next_page
+  translation: "Next"
+- id: read_time
+  translation:
+    one: "1 min read"
+    other: "{{ .Count }} min read"
+- id: words
+  translation:
+    one: "1 word"
+    other: "{{ .Count }} words"
+- id: toc
+  translation: "Table of Contents"
+- id: translations
+  translation: "Translations"
+- id: code_copy
+  translation: "Copy"
+- id: code_copied
+  translation: "Copied!"

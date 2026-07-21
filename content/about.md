@@ -4,6 +4,7 @@ date: 2026-07-21
 layout: "single"
 showToc: false
 showBreadCrumbs: true
+translationKey: "about"
 ---
 
 ## 我是老麦
