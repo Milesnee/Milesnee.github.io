@@ -36,12 +36,12 @@ translationKey: "geo-series-index"
 
 ## Core Framework
 
-```
-Signal Layer (Let AI discover you)     → Schema.org + hreflang
-Content Layer (Let AI understand you)  → Semantic clusters + FAQ + deep long-form
-Distribution Layer (Let AI trust you)  → Multi-source consistency + platform differentiation
-Measurement Layer (Let AI cite you)    → Citation tracking + continuous optimization
-```
+| Layer | Purpose | Components |
+|-------|---------|------------|
+| Signal Layer | Let AI discover you | Schema.org + hreflang |
+| Content Layer | Let AI understand you | Semantic clusters + FAQ + deep long-form |
+| Distribution Layer | Let AI trust you | Multi-source consistency + platform differentiation |
+| Measurement Layer | Let AI cite you | Citation tracking + continuous optimization |
 
 ---
 

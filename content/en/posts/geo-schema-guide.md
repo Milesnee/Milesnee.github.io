@@ -20,9 +20,11 @@ In the GEO era, everything is different.
 
 AI search engines (ChatGPT Search, Perplexity, Google AI Overviews) follow this core pipeline:
 
-```
-Crawl web pages → Parse content → Understand semantics → Generate answer → Cite sources
-```
+1. Crawl web pages
+2. Parse content
+3. Understand semantics
+4. Generate answer
+5. Cite sources
 
 The critical step is "understand semantics." LLMs are powerful, but **if you proactively tell AI "what this is" using Schema.org, your citation probability increases dramatically**.
 

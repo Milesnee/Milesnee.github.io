@@ -16,9 +16,10 @@ translationKey: "geo-multi-source-distribution"
 
 When AI search engines decide whether to cite a claim, they have an implicit validation mechanism:
 
-```
-User asks question → AI retrieves multiple sources → Cross-validates → Cites the most consistent source
-```
+1. User asks question
+2. AI retrieves multiple sources
+3. AI cross-validates
+4. AI cites the most consistent source
 
 If your "5 leverage points of GEO" appears only on your blog, AI thinks: **This is just one opinion, not necessarily consensus.**
 
@@ -59,16 +60,14 @@ Reason: AI isn't naive. It can identify identical text (content fingerprinting) 
 
 For each article, first extract 3-5 "core insight units":
 
-```
-Original: "Schema.org in Practice: 8 JSON-LD Markups That Make AI Understand Your Content"
+**Original**: "Schema.org in Practice: 8 JSON-LD Markups That Make AI Understand Your Content"
 
-Core insight units:
+**Core insight units**:
 1. Schema matters 10x more in GEO era than SEO era
 2. 8 Schema types cover 8 AI citation decision points
 3. FAQPage is GEO's nuclear weapon
 4. Hugo can auto-generate Schema
 5. Fake FAQs get penalized by AI
-```
 
 Then on each platform, express these insight units from different angles and formats.
 
@@ -122,13 +121,11 @@ Every time insights update, update this document first, then sync to all platfor
 
 Don't publish on all platforms the same day. Recommended cadence:
 
-```
-Day 1:  Blog (main site, full version)
-Day 2:  Newsletter (conversational rewrite)
-Day 3:  Reddit (answer relevant questions with core insight)
-Day 5:  Medium (English translation)
-Day 7:  GitHub (update README or Wiki)
-```
+1. **Day 1**: Blog (main site, full version)
+2. **Day 2**: Newsletter (conversational rewrite)
+3. **Day 3**: Reddit (answer relevant questions with core insight)
+4. **Day 5**: Medium (English translation)
+5. **Day 7**: GitHub (update README or Wiki)
 
 **Why stagger?** AI crawlers discover content in a natural, gradual pattern. If all platforms show identical content on the same day, it triggers "astroturfing" suspicion. Gradual distribution looks like natural content propagation.
 

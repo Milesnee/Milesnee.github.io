@@ -55,14 +55,14 @@ This site uses Hugo's native multilingual feature. I hit 3 major pitfalls during
 
 ### Directory Structure
 
-```
+```text
 content/
-├── zh/              ← Chinese content
+├── zh/                          # Chinese content
 │   ├── about.md
 │   └── posts/
 │       ├── seo-to-geo-intro.md
 │       └── geo-schema-guide.md
-└── en/              ← English content
+└── en/                          # English content
     ├── about.md
     └── posts/
         ├── seo-to-geo-intro.md

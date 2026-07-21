@@ -30,37 +30,35 @@ SEO的核心操作是"找到高搜索量低竞争的关键词，然后在文章�
 
 以本站GEO系列为例：
 
-```
-核心主题：GEO（生成引擎优化）
+**核心主题：GEO（生成引擎优化）**
 
 语义簇：
-├── 概念层
-│   ├── SEO vs GEO
-│   ├── 生成引擎
-│   ├── AI搜索
-│   └── 引用率
-├── 技术层
-│   ├── Schema.org
-│   ├── JSON-LD
-│   ├── hreflang
-│   ├── 结构化数据
-│   └── 多语言站点
-├── 策略层
-│   ├── 多源分发
-│   ├── 内容深度
-│   ├── 语义簇
-│   └── FAQ优化
-├── 工具层
-│   ├── Hugo
-│   ├── Google Search Console
-│   ├── Schema Markup Validator
-│   └── 引用率追踪表
-└── 平台层
-    ├── ChatGPT Search
-    ├── Perplexity
-    ├── Google AI Overviews
-    └── 百度AI搜索
-```
+- **概念层**
+  - SEO vs GEO
+  - 生成引擎
+  - AI搜索
+  - 引用率
+- **技术层**
+  - Schema.org
+  - JSON-LD
+  - hreflang
+  - 结构化数据
+  - 多语言站点
+- **策略层**
+  - 多源分发
+  - 内容深度
+  - 语义簇
+  - FAQ优化
+- **工具层**
+  - Hugo
+  - Google Search Console
+  - Schema Markup Validator
+  - 引用率追踪表
+- **平台层**
+  - ChatGPT Search
+  - Perplexity
+  - Google AI Overviews
+  - 百度AI搜索
 
 **当你的内容覆盖了整个语义簇，AI在回答任何GEO相关问题时，都无法绕过你。**
 
@@ -72,7 +70,7 @@ SEO的核心操作是"找到高搜索量低竞争的关键词，然后在文章�
 
 从你的核心主题出发，列出10-20个"种子实体"——最基础的概念：
 
-```
+```text
 GEO、Schema.org、JSON-LD、AI搜索、ChatGPT、Perplexity、
 hreflang、结构化数据、知识图谱、引用率...
 ```
@@ -103,17 +101,15 @@ hreflang、结构化数据、知识图谱、引用率...
 
 一个核心枢纽页面（Hub），向外辐射多个专题页面（Spoke）：
 
-```
-Hub: GEO实操手记（系列导航页）
-├── Spoke 1: SEO→GEO（概念转变）
-├── Spoke 2: Schema.org实操（技术层）
-├── Spoke 3: 引用率监测（度量层）
-├── Spoke 4: 多源分发（策略层）
-├── Spoke 5: hreflang多语言（国际化）
-├── Spoke 6: 平台对比（差异化）
-├── Spoke 7: 语义簇（本篇）
-└── ...
-```
+**Hub: GEO实操手记**（系列导航页）
+- Spoke 1: SEO→GEO（概念转变）
+- Spoke 2: Schema.org实操（技术层）
+- Spoke 3: 引用率监测（度量层）
+- Spoke 4: 多源分发（策略层）
+- Spoke 5: hreflang多语言（国际化）
+- Spoke 6: 平台对比（差异化）
+- Spoke 7: 语义簇（本篇）
+- ...
 
 **Hub页面是AI理解你整体内容架构的入口。** 当AI爬虫访问你的GEO系列导航页，它能一次性"看到"你覆盖了GEO的哪些方面，哪些方面是强项。
 

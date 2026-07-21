@@ -55,19 +55,17 @@ hreflang是HTML的`<link>`标签，告诉搜索引擎"这个页面有其他语�
 
 ### 目录结构
 
-```
-content/
-├── zh/              ← 中文内容
-│   ├── about.md
-│   └── posts/
-│       ├── seo-to-geo-intro.md
-│       └── geo-schema-guide.md
-└── en/              ← 英文内容
-    ├── about.md
-    └── posts/
-        ├── seo-to-geo-intro.md
-        └── geo-schema-guide.md
-```
+- `content/`
+  - `zh/` — 中文内容
+    - `about.md`
+    - `posts/`
+      - `seo-to-geo-intro.md`
+      - `geo-schema-guide.md`
+  - `en/` — 英文内容
+    - `about.md`
+    - `posts/`
+      - `seo-to-geo-intro.md`
+      - `geo-schema-guide.md`
 
 ### hugo.yaml 核心配置
 

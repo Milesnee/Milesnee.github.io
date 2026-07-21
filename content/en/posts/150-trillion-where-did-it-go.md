@@ -72,7 +72,7 @@ Imagine a water system. One end is the faucet (the central bank), the other end 
 
 But right now, the faucet is indeed on — yet the water only circulates **within the system's internal pipes:**
 
-```
+```text
 Central bank → Commercial banks → Finance ministry → SOEs → Infrastructure
                                                                     ↓
                                                               Back to banks
@@ -141,7 +141,7 @@ But the economic engine has stalled — consumer demand has withered, prices kee
 
 This creates a death spiral:
 
-```
+```text
 Prices fall → Corporate profits thin → Wage cuts/layoffs → Further consumption decline → Prices fall more
 ```
 

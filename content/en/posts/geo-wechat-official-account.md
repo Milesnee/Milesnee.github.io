@@ -33,15 +33,13 @@ This is a harsh reality for Chinese creators who depend on WeChat. **Your best c
 
 The solution isn't "abandon WeChat" or "only write blogs." It's **dual-wheel drive**:
 
-```
-Independent Blog (Open Web) ←→ WeChat Official Account (WeChat Ecosystem)
-         ↕                                   ↕
-  AI search visible                    Audience relationship
-  Complete Schema                      Social proof
-  hreflang multilingual                Brand building
-         ↕                                   ↕
-         ←——— Mutual traffic flow ———→
-```
+| Independent Blog (Open Web) | | WeChat Official Account (WeChat Ecosystem) |
+|---|---|---|
+| AI search visible | ↕ | Audience relationship |
+| Complete Schema | ↕ | Social proof |
+| hreflang multilingual | ↕ | Brand building |
+
+**Mutual traffic flows both ways between the two wheels.**
 
 ### Wheel 1: Independent Blog = AI Citation Entry Point
 
@@ -75,12 +73,10 @@ The two wheels aren't independent — they enhance each other:
 
 ### Content Publishing Workflow
 
-```
-Step 1: Publish full version on blog (with Schema + English translation)
-Step 2: 2-3 days later, publish conversational rewrite on Official Account
-Step 3: Official Account article footer links to blog original
-Step 4: Blog article footer has "scan to follow Official Account"
-```
+1. Publish the full version on the blog (with Schema + English translation)
+2. 2–3 days later, publish a conversational rewrite on the Official Account
+3. Official Account article footer links to the blog original
+4. Blog article footer has "scan to follow Official Account"
 
 ### WeChat GEO Adaptation Tips
 
@@ -88,7 +84,7 @@ Although WeChat itself isn't AI-friendly, some adaptations help:
 
 #### 1. Titles With Searchable Keywords
 
-```
+```text
 ❌ "Some recent thoughts"
 ✅ "GEO Practice: 3 Techniques to Get AI to Cite Your Content"
 ```
@@ -99,7 +95,7 @@ Keywords in titles get indexed by search engines (WeChat article titles and summ
 
 WeChat article summaries are externally visible. Write them as conclusion-style sentences AI can cite:
 
-```
+```text
 ❌ Summary: "Continuing our GEO discussion today..."
 ✅ Summary: "The core of GEO (Generative Engine Optimization) is using
 Schema markup and multi-source distribution to make AI search engines
@@ -110,7 +106,7 @@ more easily understand and cite your content."
 
 In Official Account articles, encourage readers to search related keywords on AI search engines:
 
-```
+```text
 "Try searching 'GEO practice' on ChatGPT or Perplexity
 to see how AI understands this concept."
 ```
@@ -173,13 +169,11 @@ Using "Lao Mai's Teahouse" (老麦茶馆) as a real example:
 
 ### Traffic Flywheel
 
-```
-AI search cites blog content → User sees blog link in AI answer
-→ User visits blog → Blog invites following WeChat
-→ WeChat builds long-term reader relationship → Reader shares with friends
-→ Social signals enhance content authority → AI trusts blog more
-→ Reinforcing loop
-```
+1. AI search cites blog content → User sees blog link in AI answer
+2. User visits blog → Blog invites following WeChat
+3. WeChat builds long-term reader relationship → Reader shares with friends
+4. Social signals enhance content authority → AI trusts blog more
+5. **Reinforcing loop** — back to step 1
 
 ---
 

@@ -30,37 +30,15 @@ A Semantic Cluster is a group of interconnected conceptual entities forming a kn
 
 Using this site's GEO series as an example:
 
-```
-Core Topic: GEO (Generative Engine Optimization)
+**Core Topic**: GEO (Generative Engine Optimization)
 
-Semantic Cluster:
-├── Concept Layer
-│   ├── SEO vs GEO
-│   ├── Generative Engines
-│   ├── AI Search
-│   └── Citation Rate
-├── Technical Layer
-│   ├── Schema.org
-│   ├── JSON-LD
-│   ├── hreflang
-│   ├── Structured Data
-│   └── Multilingual Sites
-├── Strategy Layer
-│   ├── Multi-Source Distribution
-│   ├── Content Depth
-│   ├── Semantic Clusters
-│   └── FAQ Optimization
-├── Tool Layer
-│   ├── Hugo
-│   ├── Google Search Console
-│   ├── Schema Markup Validator
-│   └── Citation Tracking Sheet
-└── Platform Layer
-    ├── ChatGPT Search
-    ├── Perplexity
-    ├── Google AI Overviews
-    └── Baidu AI Search
-```
+| Layer | Entities |
+|-------|----------|
+| **Concept Layer** | SEO vs GEO · Generative Engines · AI Search · Citation Rate |
+| **Technical Layer** | Schema.org · JSON-LD · hreflang · Structured Data · Multilingual Sites |
+| **Strategy Layer** | Multi-Source Distribution · Content Depth · Semantic Clusters · FAQ Optimization |
+| **Tool Layer** | Hugo · Google Search Console · Schema Markup Validator · Citation Tracking Sheet |
+| **Platform Layer** | ChatGPT Search · Perplexity · Google AI Overviews · Baidu AI Search |
 
 **When your content covers the entire semantic cluster, AI cannot bypass you when answering any GEO-related question.**
 
@@ -72,7 +50,7 @@ Semantic Cluster:
 
 Starting from your core topic, list 10-20 "seed entities" — the most fundamental concepts:
 
-```
+```text
 GEO, Schema.org, JSON-LD, AI Search, ChatGPT, Perplexity,
 hreflang, Structured Data, Knowledge Graph, Citation Rate...
 ```
@@ -103,17 +81,17 @@ With a semantic cluster map, content creation is no longer "write whatever comes
 
 One core hub page, radiating to multiple topic pages (spokes):
 
-```
-Hub: GEO Practice Journal (series index page)
-├── Spoke 1: SEO→GEO (concept shift)
-├── Spoke 2: Schema.org Practice (technical)
-├── Spoke 3: Citation Monitoring (measurement)
-├── Spoke 4: Multi-Source Distribution (strategy)
-├── Spoke 5: hreflang Multilingual (international)
-├── Spoke 6: Platform Comparison (differentiation)
-├── Spoke 7: Semantic Clusters (this one)
-└── ...
-```
+**Hub**: GEO Practice Journal (series index page)
+
+**Spokes**:
+1. SEO→GEO (concept shift)
+2. Schema.org Practice (technical)
+3. Citation Monitoring (measurement)
+4. Multi-Source Distribution (strategy)
+5. hreflang Multilingual (international)
+6. Platform Comparison (differentiation)
+7. Semantic Clusters (this one)
+8. …
 
 **The Hub page is the entry point for AI to understand your overall content architecture.** When AI crawlers visit your GEO series index, they can "see" at once which aspects of GEO you cover and which are your strengths.
 

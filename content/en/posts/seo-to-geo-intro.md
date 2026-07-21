@@ -25,14 +25,19 @@ You can rank #1 for a keyword on Google, but AI Overviews sits above you, and us
 ## SEO → GEO: From "Ranking" to "Being Cited"
 
 The traditional SEO chain:
-```
-Keyword search → Top 10 ranking → Click → Page visit → Conversion
-```
+1. Keyword search
+2. Top 10 ranking
+3. Click
+4. Page visit
+5. Conversion
 
 The GEO chain:
-```
-AI search query → AI generates answer (citing your content) → Brand mentioned → Trust → Direct search → Conversion
-```
+1. AI search query
+2. AI generates answer (citing your content)
+3. Brand mentioned
+4. Trust
+5. Direct search
+6. Conversion
 
 The core difference: **Users no longer click links — they consume your content directly within the AI's answer.**
 

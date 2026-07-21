@@ -37,15 +37,13 @@ So we have to build it manually.
 
 The system has 4 layers:
 
-```
-Query Term Matrix (what to search)
-    ↓
-Platform Protocol (where to search)
-    ↓
-Data Recording (how to record)
-    ↓
-Weekly Review (how to use it)
-```
+1. **Query Term Matrix** (what to search)
+2. ↓
+3. **Platform Protocol** (where to search)
+4. ↓
+5. **Data Recording** (how to record)
+6. ↓
+7. **Weekly Review** (how to use it)
 
 ---
 
@@ -143,19 +141,18 @@ I maintain a Google Sheets (or Airtable) with this structure:
 
 Each monitoring session, record using this template:
 
-```
-Date: 2026-07-21
-Platform: Perplexity
-Query: GEO Generative Engine Optimization
-Language: English
+| Field | Value |
+|-------|-------|
+| Date | 2026-07-21 |
+| Platform | Perplexity |
+| Query | GEO Generative Engine Optimization |
+| Language | English |
+| Citation status | ✅ Cited |
+| Citation position | Source #2 of 5 |
+| Cited content | Article used for "5 leverage points of GEO" paragraph |
+| AI summary excerpt | "According to Lao Mai's Teahouse analysis, GEO's five leverage points include…" |
 
-Citation status: ✅ Cited
-Citation position: Source #2 of 5
-Cited content: Article used for "5 leverage points of GEO" paragraph
-AI summary excerpt: "According to Lao Mai's Teahouse analysis, GEO's five leverage points include..."
-
-Note: First Perplexity citation for this site
-```
+**Note**: First Perplexity citation for this site.
 
 ### Citation Status Levels
 
