@@ -1,38 +1,48 @@
 ---
 title: "GEO Practice Journal"
-description: "Building AI-citable content assets from scratch. A complete hands-on guide to GEO (Generative Engine Optimization) — Schema markup, multi-source distribution, citation tracking, cross-platform strategy. From an indie developer's perspective, every step battle-tested."
+description: "Building AI-citable content assets from scratch. A complete hands-on guide to GEO (Generative Engine Optimization) — Schema markup, multi-source distribution, citation monitoring, cross-platform strategy. Indie developer perspective, every pitfall documented."
 date: 2026-07-21
 layout: "single"
 showToc: false
 showBreadCrumbs: true
-translationKey: "geo-series"
+translationKey: "geo-series-index"
 ---
 
-## GEO Practice Journal
+# GEO Practice Journal
 
-> When AI search breaks the traditional SEO chain of "rank → click → visit," content creators need an entirely new playbook. This series documents my journey building a GEO experiment site from zero — every step is hands-on, every conclusion is backed by data.
+> Building AI-citable content assets from scratch. Indie developer perspective, every pitfall documented.
 
-### Series Outline
+## Series Articles
 
-| # | Title | Status |
-|---|-------|--------|
-| 1 | [From SEO to GEO: Rebuilding Traffic Assets in the AI Search Era](/en/posts/seo-to-geo-intro/) | ✅ Published |
-| 2 | Schema.org in Practice: 8 JSON-LD Markups That Make AI "Understand" Your Content | 🔄 Writing |
-| 3 | AI Search Citation Tracking: Building a Manual Monitoring System | 📋 Planned |
-| 4 | Multi-Source Distribution: Presenting the Same Insight Consistently Across 5 Platforms | 📋 Planned |
-| 5 | hreflang & Multilingual GEO: Doubling AI Citation with Bilingual Sites | 📋 Planned |
-| 6 | ChatGPT vs Perplexity vs Baidu AI: Citation Preference Comparison | 📋 Planned |
-| 7 | From Keywords to Semantic Clusters: Content Architecture for the LLM Era | 📋 Planned |
-| 8 | Indie Developer's GEO Toolkit: From Schema Generation to Citation Tracking | 📋 Planned |
-| 9 | GEO Case Study: 3-Month Experiment Data Review | 📋 Planned |
-| 10 | GEO × WeChat: Breaking Through the Closed Ecosystem for AI Citations | 📋 Planned |
+| # | Title | Core Content |
+|---|-------|-------------|
+| 1 | [From SEO to GEO: Traffic Asset Reconstruction](/en/posts/seo-to-geo-intro/) | Why GEO > SEO, 5 leverage points |
+| 2 | [Schema.org in Practice: 8 JSON-LD Markups](/en/posts/geo-schema-guide/) | Full code, line-by-line breakdown |
+| 3 | [AI Search Citation Tracking](/en/posts/geo-citation-tracking/) | Manual tracking system, query matrix |
+| 4 | [Multi-Source Distribution](/en/posts/geo-multi-source-distribution/) | 5-platform consistency, insight extraction |
+| 5 | [hreflang & Multilingual GEO](/en/posts/geo-hreflang-multilingual/) | Bilingual site setup, 3 pitfall logs |
+| 6 | [Platform Citation Preferences Compared](/en/posts/geo-platform-comparison/) | ChatGPT/Perplexity/Baidu AI differences |
+| 7 | [From Keywords to Semantic Clusters](/en/posts/geo-semantic-clusters/) | Content architecture, entity recognition |
+| 8 | [Indie Developer GEO Toolkit](/en/posts/geo-indie-toolkit/) | Zero-cost full workflow toolchain |
+| 9 | [3-Month Experiment: 5 Surprising Findings](/en/posts/geo-case-study/) | Real data retrospective (continuously updated) |
+| 10 | [GEO × WeChat Official Account](/en/posts/geo-wechat-official-account/) | WeChat adaptation, dual-wheel strategy |
 
-### Who This Series Is For
+## Who This Series Is For
 
-- Content creators with technical background (blog / newsletter / publications)
-- Indie developers who want to be cited by AI search but don't know how
-- "Digital landlords" focused on long-term traffic asset value
+- Indie developers/entrepreneurs with technical background
+- Content creators wanting traffic in the AI search era
+- Those considering international expansion needing bilingual GEO strategy
+- Technical people interested in Schema.org and structured data
 
-### Experiment Declaration
+## Core Framework
 
-This site (Milesnee.github.io) is itself a GEO experiment. Every article has complete Schema.org markup. I regularly query relevant topics on Google AI Overviews / ChatGPT Search / Perplexity / Baidu AI Search to track citation rate changes. **Experiment data will be continuously updated in this series.**
+```
+Signal Layer (Let AI discover you)     → Schema.org + hreflang
+Content Layer (Let AI understand you)  → Semantic clusters + FAQ + deep long-form
+Distribution Layer (Let AI trust you)  → Multi-source consistency + platform differentiation
+Measurement Layer (Let AI cite you)    → Citation tracking + continuous optimization
+```
+
+---
+
+*This series is continuously updated. Follow Lao Mai's Teahouse for the latest GEO practice content.*
