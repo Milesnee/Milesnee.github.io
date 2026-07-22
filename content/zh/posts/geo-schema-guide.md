@@ -58,7 +58,7 @@ AI搜索引擎（ChatGPT Search、Perplexity、Google AI Overviews）的核心�
   "url": "https://Milesnee.github.io/",
   "logo": "https://Milesnee.github.io/images/logo.png",
   "description": "数据产品 · AI出海 · GEO · 量化交易",
-  "sameAs": ["https://github.com/laomai"],
+  "sameAs": ["https://github.com/Milesnee"],
   "founder": {
     "@type": "Person",
     "name": "老麦"
@@ -108,7 +108,7 @@ AI搜索引擎（ChatGPT Search、Perplexity、Google AI Overviews）的核心�
   "url": "https://Milesnee.github.io/",
   "jobTitle": "独立开发者 & 创业者",
   "description": "数据全栈背景，专注AI出海、GEO、数据产品架构",
-  "sameAs": ["https://github.com/laomai"],
+  "sameAs": ["https://github.com/Milesnee"],
   "knowsAbout": "数据产品架构、GEO、量化交易"
 }
 </script>

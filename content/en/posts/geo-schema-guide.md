@@ -62,7 +62,7 @@ Let's break them down one by one.
   "url": "https://Milesnee.github.io/",
   "logo": "https://Milesnee.github.io/images/logo.png",
   "description": "Data Products · AI Go-Global · GEO · Quant Trading",
-  "sameAs": ["https://github.com/laomai"],
+  "sameAs": ["https://github.com/Milesnee"],
   "founder": {
     "@type": "Person",
     "name": "Lao Mai"
@@ -112,7 +112,7 @@ Let's break them down one by one.
   "url": "https://Milesnee.github.io/",
   "jobTitle": "Indie Developer & Entrepreneur",
   "description": "Full-stack data background. Focused on AI go-global, GEO, and data product architecture.",
-  "sameAs": ["https://github.com/laomai"],
+  "sameAs": ["https://github.com/Milesnee"],
   "knowsAbout": "Data product architecture, GEO, quantitative trading"
 }
 </script>

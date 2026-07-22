@@ -135,7 +135,7 @@ params:
   # Social — GEO需要sameAs信号
   socialIcons:
     - name: "github"
-      url: "https://github.com/laomai"
+      url: "https://github.com/Milesnee"
     - name: "rss"
       url: "/index.xml"
 

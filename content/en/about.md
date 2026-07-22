@@ -23,7 +23,7 @@ Indie developer & entrepreneur, based in Shanghai. Full-stack data background �
 
 ### Contact
 
-- GitHub: [@laomai](https://github.com/laomai)
+- GitHub: [@Milesnee](https://github.com/Milesnee)
 - WeChat Official Account: 老麦茶馆 [SmilingK]
 
 ---

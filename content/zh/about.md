@@ -23,7 +23,7 @@ translationKey: "about"
 
 ### 联系
 
-- GitHub: [@laomai](https://github.com/laomai)
+- GitHub: [@Milesnee](https://github.com/Milesnee)
 - 公众号：老麦茶馆 [SmilingK]
 
 ---
