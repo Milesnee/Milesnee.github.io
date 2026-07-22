@@ -7,6 +7,7 @@ tags: ["通缩", "货币寒权", "中国经济", "宏观分析"]
 categories: ["宏观经济"]
 series: ["货币与周期"]
 showToc: true
+translationKey: "150-trillion-where-did-it-go"
 ---
 
 ## 从一碗猪肉炖粉条说起
